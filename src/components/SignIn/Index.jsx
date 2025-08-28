@@ -4,10 +4,9 @@ import { useSuperAdminLoginMutation } from "../../redux/services/api";
 import { useDispatch } from "react-redux";
 import { updateUser } from "../../redux/slices/authSlice";
 import { toast } from "react-toastify";
-import { LoaderCenter } from "../../assets/genericComponents/Loader";
+import Ripple from "../Ripple/Ripple";
 import { IMAGES } from "../../assets/images";
-import { Button } from "@material-tailwind/react";
-import { DialogDefault } from "./Modal";
+import AccordionBasicExample from "../Accordian/Accordian";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -41,7 +40,7 @@ const Login = () => {
         email: formData.email,
         password: formData.password,
       }).unwrap();
-console.log("response", response)
+      console.log("response", response);
       // Store user data and token in localStorage
       const userData = {
         user: response.data, // Your user object
@@ -225,12 +224,14 @@ console.log("response", response)
               >
                 Sign up
               </button>
-              <Button>Test Button</Button>
             </span>
-            
+          
           </div>
-          <DialogDefault/>
         </form>
+          <div>
+              <Ripple />
+              <AccordionBasicExample />
+            </div>
       </div>
     </div>
   );
